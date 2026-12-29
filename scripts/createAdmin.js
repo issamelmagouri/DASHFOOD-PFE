@@ -8,6 +8,12 @@ const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 require('dotenv').config();
 
+// Le mot de passe est lu dans le fichier .env, jamais écrit dans le code
+if (!process.env.ADMIN_PASSWORD) {
+    console.error('❌ Ajoutez ADMIN_PASSWORD dans le fichier .env avant de lancer ce script.');
+    process.exit(1);
+}
+
 const createAdminAccount = async () => {
     try {
         // Connexion à MongoDB
@@ -24,7 +30,7 @@ const createAdminAccount = async () => {
             phone: '+212600000000',
             address: 'Siège DashFood, Casablanca',
             city: 'Casablanca',
-            password: 'Admin@2024',
+            password: process.env.ADMIN_PASSWORD,
             role: 'admin'
         };
 
@@ -84,7 +90,7 @@ const createAdminAccount = async () => {
             console.log('='.repeat(50));
             console.log('🌐 URL: http://localhost:3000/admin-login.html');
             console.log('📧 Email:', adminData.email);
-            console.log('🔒 Mot de passe:', adminData.password);
+            console.log('🔒 Mot de passe: celui défini dans ADMIN_PASSWORD (.env)');
             console.log('🎭 Rôle:', admin.role);
             console.log('='.repeat(50));
             console.log('\n⚠️  IMPORTANT: Changez ce mot de passe après la première connexion!\n');
